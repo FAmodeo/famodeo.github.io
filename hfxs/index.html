@@ -1,0 +1,192 @@
+<!doctype html>
+<!-- CC Opus 5.5 — HFXS dashboard. Copy and choices: README.md, DECISIONS.md, OPEN_QUESTIONS.md. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A radar for fiscal news · Amodeo &amp; Briganti (2026)</title>
+<meta name="description" content="High-Frequency Cross-Sectional Identification of Fiscal News Shocks: defense news read from contractors' stock returns every trading day since 1960.">
+<meta property="og:type" content="website"><meta property="og:title" content="A radar for fiscal news · Amodeo &amp; Briganti (2026)">
+<meta property="og:description" content="High-Frequency Cross-Sectional Identification of Fiscal News Shocks: defense news read from contractors' stock returns every trading day since 1960.">
+<meta property="og:url" content="https://famodeo.github.io/hfxs/"><meta property="og:image" content="https://famodeo.github.io/hfxs/static/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A radar for fiscal news · Amodeo &amp; Briganti (2026)">
+<meta name="twitter:description" content="High-Frequency Cross-Sectional Identification of Fiscal News Shocks: defense news read from contractors' stock returns every trading day since 1960."><meta name="twitter:image" content="https://famodeo.github.io/hfxs/static/og.png">
+<link rel="icon" type="image/png" href="static/favicon.png?v=3267caae41"><link rel="apple-touch-icon" href="static/apple-touch-icon.png?v=3267caae41">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/app.css?v=3267caae41">
+<script>try{const t=localStorage.getItem("hfxs-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-private="no" data-static="yes" data-base="" data-version="2026-12-17·3267caae41">
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#top">HFXS <span>· a <i>Radar</i> for fiscal news</span></a>
+  <nav class="links" id="links">
+    <a href="#idea">Idea</a><a href="#today">Today</a><a href="#priced">Priced</a><a href="#series">Series</a>
+    <a href="#effects">Effects</a><a href="#method">Method</a>
+  </nav>
+  <button class="tool menu" id="menu" aria-label="Sections" aria-expanded="false">&#8801;</button>
+  <a class="tool pdf" href="https://www.francescoamodeo.com/files/HFXS_AmodeoBriganti.pdf" target="_blank" rel="noopener">Paper</a>
+  <button class="tool" id="cm-toggle" hidden title="Comment: drag a box over anything (key c)">Comment</button>
+  <button class="tool" id="theme" aria-label="Switch light or dark">&#9790;</button>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div class="kicker">A Radar for fiscal news</div>
+  <h1>High-Frequency Cross-Sectional Identification of Fiscal News Shocks</h1>
+  <div class="authors"><a href="https://www.francescoamodeo.com" target="_blank" rel="noopener"><b>Francesco Amodeo</b></a> · Johns Hopkins University<span class="sep"></span><a href="https://edoardobriganti.github.io/" target="_blank" rel="noopener"><b>Edoardo Briganti</b></a> · Bank of Canada</div>
+  <div class="radar-block">
+    <div class="radar-head">
+      <div class="tallies num" aria-live="off">
+        <span class="lab">Regressions run</span><span class="val" id="tally-n">0</span>
+        <span class="lab">Beyond the 1% bar</span><span class="val small" id="tally-b">0</span>
+      </div>
+    </div>
+    <div class="canvas-box">
+      <canvas class="radar" id="radar" role="img" aria-label="The radar: the t-statistic of each trading day's defense news from July 1960 to September 2024. 1,090 of 16,170 sessions lie beyond the 1% critical values; labelled sessions include the Cuban Missile Crisis, the Gulf of Tonkin, the Soviet invasion of Afghanistan, 9/11, sequestration and Ukraine."></canvas>
+      <div class="tip" id="radar-tip"></div>
+    </div>
+    <div class="radar-foot">
+      <span><span class="flip num" id="flip">Jul 1960</span> Each mark tests one trading day for defense news. Marks beyond the dotted bars pass at the 1% level; labels name events behind some of them.</span>
+      <button class="tool" id="replay" aria-label="Pause or replay the radar">Pause</button>
+    </div>
+  </div>
+  <p class="lede">Every trading day since 1960, we regress defense contractors' stock returns on the share of their sales that goes to the Pentagon (reliance). Intercept plus slope is the day's news about future U.S. defense spending.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://www.francescoamodeo.com/files/HFXS_AmodeoBriganti.pdf" target="_blank" rel="noopener">Read the paper</a>
+    <a class="btn" href="#today">Is there defense news today?</a>
+    <button class="btn" id="abs-btn" aria-expanded="false">Abstract</button>
+  </div>
+  <p class="abstract" id="abstract">This paper introduces a simple method to extract macroeconomic news shocks from the stock returns of firms heterogeneously exposed to the news. We show that, in a general class of asset pricing models, a cross-sectional regression of returns on news' exposure identifies the shock. We apply the method to U.S. defense spending, measuring exposure by contractors' reliance on government purchases, and construct a monthly series of defense news shocks that detects fiscally relevant episodes from 1960 to 2024. The series predicts defense spending growth and yields a five-year cumulative fiscal multiplier of one.</p>
+
+</div>
+
+<!-- ======================================================== §2-3 one day, one line -->
+<section class="ch" id="idea"><div class="wrap">
+  <div class="side">
+    <span class="badge">§2–3</span>
+    <h2>One day, one line</h2>
+    <p class="take">Intercept plus slope — the square on the chart — is the day's defense news.</p>
+    <div class="steps" role="tablist">
+      <button class="chip on" data-step="toy">Two contractors</button>
+      <button class="chip" data-step="1979-12-27">27 Dec 1979</button>
+      <button class="chip" data-step="quiet">A quiet day</button>
+    </div>
+    <div class="eq"><math display="block"><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>γ</mi><msub><mi>λ</mi><mi>i</mi></msub><mo>+</mo><munder><mo>∑</mo><mi>k</mi></munder><msup><mi>φ</mi><mi>k</mi></msup><msubsup><mi>β</mi><mi>i</mi><mi>k</mi></msubsup><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub></math></div>
+    <p class="note lines"><span><i>λ</i>: reliance, Pentagon contracts over sales</span><span><i>β</i>: market and airline loadings</span><span>circle: <i>α</i> · square: <i>α</i> + <i>γ</i></span></p>
+  </div>
+  <div class="fig">
+    <svg id="scatter" viewBox="0 0 760 430" role="img" aria-label="Contractors' returns against reliance for one day"></svg>
+    <div class="readout" id="day-readout" aria-live="polite"></div>
+    <div class="chips small" id="day-chips"></div>
+    <label class="note small">Any session <input type="date" id="day-input" min="1960-07-01" max="2024-09-30"></label>
+  </div>
+</div></section>
+
+<!-- ======================================================== Today -->
+<section class="ch" id="today"><div class="wrap">
+  <div class="side">
+    <span class="badge">Live · preview</span>
+    <h2>Is there defense news today?</h2>
+    <p class="take" id="today-take">The same regression, run on today's prices of this fiscal year's contractors.</p>
+    <div class="steps" id="today-tabs"></div>
+    <div id="month-card"></div>
+  </div>
+  <div class="fig">
+    <svg id="today-scatter" viewBox="0 0 760 430" role="img" aria-label="Today's cross-section of contractors"></svg>
+    <div class="readout" id="today-readout" aria-live="polite"></div>
+    <svg id="recent" viewBox="0 0 760 110" role="img" aria-label="The latest sessions on the radar"></svg>
+    <div class="actions" style="margin-top:10px"><button class="btn primary" id="run-live">Refresh</button></div>
+    <p class="note small" id="today-caveat"></p>
+  </div>
+</div></section>
+
+<!-- ======================================================== §4 priced news lasts -->
+<div class="part"><div class="wrap"><span class="kicker">Checking the radar</span>
+  <h2>Does the defense factor move when the narrative record says defense news arrived?</h2></div></div>
+<section class="ch" id="priced"><div class="wrap">
+  <div class="side">
+    <span class="badge">§4</span>
+    <h2>Priced news lasts</h2>
+    <p class="take">The defense factor prices 24 of the 50 Ramey–Zubairy events, often weeks before the press reports them. Defense spending keeps rising for five years after priced news; after unpriced news it fades within four.</p>
+    <p class="note">Strip: each Ramey–Zubairy event, 1961–2013, sized by its news in percent of GDP, filled when the defense factor prices it. Click one for its path. Lines: defense spending per percent of GDP of news, with 68% and 90% bands.</p>
+  </div>
+  <div class="fig">
+    <svg id="strip" viewBox="0 0 760 145" role="img" aria-label="The 50 Ramey-Zubairy events, priced and unpriced"></svg>
+    <svg id="pu" viewBox="0 0 760 330" role="img" aria-label="Defense spending after priced and unpriced news"></svg>
+  </div>
+</div></section>
+
+<!-- ======================================================== §5.1-5.2 series -->
+<section class="ch" id="series"><div class="wrap">
+  <div class="side">
+    <span class="badge">§5.1–5.2</span>
+    <h2>A new series</h2>
+    <p class="take">Applying the paper's monthly rule gives 93 defense news shocks from 1960 to 2024. They predict defense spending growth and professional forecasts, and neither predicts them back.</p>
+    <p class="note">Each stick is a month that passes the test, in percent: the return of a contractor selling only to the Pentagon, or the slope when the intercept is not significant. Hollow heads: the months added or revised by relaxing the test to 5% in the windows of priced events.</p>
+  </div>
+  <div class="fig"><svg id="sticks" viewBox="0 0 760 340" role="img" aria-label="The narrative-augmented series of defense news shocks"></svg>
+    <div class="readout" id="series-readout"></div></div>
+</div></section>
+
+<!-- ======================================================== §5.3 effects -->
+<section class="ch" id="effects"><div class="wrap">
+  <div class="side">
+    <span class="badge">§5.3</span>
+    <h2>What defense news does</h2>
+    <p class="take">A defense news shock raises defense spending for five years and GDP most in the second year. Over five years, each dollar of defense spending adds about a dollar of GDP.</p>
+    <p class="note" id="mult-note"></p>
+  </div>
+  <div class="fig"><svg id="irfs" viewBox="0 0 760 320" role="img" aria-label="Responses of defense spending and GDP"></svg></div>
+</div></section>
+
+<!-- ======================================================== method -->
+<section class="ch method" id="method"><div class="wrap">
+  <div class="side"><span class="badge">Method</span><h2>How it is built</h2>
+    <p class="note">Built from the paper of <span class="num">December 2026</span>. Live readings are a preview, outside the paper's sample.</p></div>
+  <div>
+    <details open><summary>The regression</summary>
+      <p>On each trading day <i>t</i>, across the contractors <i>i</i> of the current fiscal year <i>s</i>:</p>
+      <math display="block"><msub><mi>r</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>α</mi><mi>t</mi></msub><mo>+</mo><msub><mi>γ</mi><mi>t</mi></msub><msub><mi>λ</mi><mrow><mi>i</mi><mi>s</mi></mrow></msub><mo>+</mo><munder><mo>∑</mo><mi>k</mi></munder><msubsup><mi>φ</mi><mi>t</mi><mi>k</mi></msubsup><msubsup><mi>β</mi><mrow><mi>i</mi><mi>s</mi></mrow><mi>k</mi></msubsup><mo>+</mo><msub><mi>ε</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></math>
+      <ul>
+        <li><b>Return</b>: excluding dividends, minus the risk-free rate.</li>
+        <li><b>Reliance</b>: Pentagon obligations over sales, averaged over the three previous fiscal years.</li>
+      </ul>
+      <p>The slope is the defense factor. The slope plus the intercept, the return of a contractor selling only to the Pentagon, is the defense news (Corollary 1); the radar plots its <i>t</i>-statistic.</p></details>
+    <details><summary>From days to the series</summary>
+      <p>The series runs the same regression on monthly returns. A contractor-month is dropped when its studentized residual, on a robust scale, exceeds five in absolute value. The month then passes a three-step rule: a slope that is not significant gives zero; a significant slope with an intercept that is not gives the slope; when both are significant, the shock is their sum if the sum is significant, and zero otherwise. The test is at 1%, relaxed to 5% in the months spanned by the events that the defense factor prices.</p></details>
+    <details><summary>Data</summary>
+      <p>Department of Defense Top 100 Contractors Reports, fiscal years 1958–2024, matched to listed companies; CRSP daily returns; Compustat sales aligned to the federal fiscal year; Fama–French factors. The sample starts in July 1960, the first month of fiscal 1961, the first year with a predetermined reliance.</p>
+      <svg id="coverage" viewBox="0 0 760 230" role="img" aria-label="Contractors in the cross-section by fiscal year"></svg></details>
+    <details><summary>Multiplier by horizon</summary><svg id="mult" viewBox="0 0 760 300" role="img" aria-label="Cumulative multiplier by horizon"></svg></details>
+    <details id="live-method"><summary>The live preview</summary>
+      <p>The paper's daily regression on this fiscal year's contractors. None of its inputs needs this year's WRDS data.</p>
+      <ul>
+        <li><b>Reliance</b>: obligations over sales, averaged over the three latest complete fiscal years, now <span id="live-window">2023–25</span>. Obligations come from the Top 100 reports, and from USAspending.gov for 2025, before its report; sales from Compustat, and from Yahoo Finance where 2025 is missing. Subsidiaries count with their parent.</li>
+        <li><b>Loadings</b>: estimated over the previous fiscal year, on French's market factor and an airline portfolio rebuilt from Yahoo prices.</li>
+        <li><b>Returns</b>: Yahoo closing prices without dividends, CRSP's definition; during the session, the latest price. On fiscal 2024 they reproduce the paper's daily slopes (correlation 0.9999).</li>
+      </ul>
+      <p>Today is read as the radar reads a day; the month so far, as the series reads a month.</p></details>
+  </div>
+</div></section>
+</main>
+
+<div id="cm-overlay"></div><div id="cm-sel"></div><div id="cm-pins"></div><div id="cm-pop" hidden></div>
+<div id="cm-hint" hidden>Drag a box over what you want to comment on · Esc to cancel</div><div id="cm-toast" hidden></div>
+<aside id="cm-panel" hidden><div class="cm-head"><b>Comments</b> <span id="cm-count" class="note"></span><button class="tool" id="cm-min" title="Fold">&#8211;</button></div>
+  <ul id="cm-list"></ul><label class="note"><input type="checkbox" id="cm-closed"> show closed</label>
+  <div class="actions"><button class="btn primary" id="cm-send">Send to Claude</button></div></aside>
+<aside class="drawer" id="drawer" aria-hidden="true"><button class="tool close" id="drawer-close" aria-label="Close">&#10005;</button><div id="drawer-body"></div></aside>
+
+<footer><div class="wrap">Amodeo &amp; Briganti · Data: DoD Top 100 Reports, CRSP, Compustat, Kenneth French; live prices from Yahoo Finance · paper of <span class="num">December 2026</span> · This page counts visits without cookies and keeps no IP addresses.</div></footer>
+
+<script src="static/js/page.js?v=3267caae41" defer></script>
+<script src="static/js/charts.js?v=3267caae41"></script>
+<script src="static/js/radar.js?v=3267caae41"></script>
+<script src="static/js/scatter.js?v=3267caae41"></script>
+<script src="static/js/live.js?v=3267caae41"></script>
+<script src="static/js/review.js?v=3267caae41"></script>
+<script src="static/js/app.js?v=3267caae41"></script>
+</body>
+</html>
